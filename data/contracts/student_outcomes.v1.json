@@ -1,0 +1,20 @@
+{
+  "contract_name": "student_outcomes",
+  "version": 1,
+  "format": "csv",
+  "encoding": "UTF-8",
+  "delimiter": ",",
+  "required_columns": ["source_student_id", "school_code", "term_code", "grade_level", "subject_code", "score_percent", "attendance_rate", "event_date"],
+  "columns": {
+    "source_student_id": {"type": "string", "classification": "restricted_identifier", "nullable": false},
+    "school_code": {"type": "string", "classification": "confidential", "nullable": false},
+    "term_code": {"type": "string", "classification": "internal", "nullable": false},
+    "grade_level": {"type": "integer", "minimum": 0, "maximum": 12, "nullable": false},
+    "subject_code": {"type": "string", "classification": "internal", "nullable": false},
+    "score_percent": {"type": "decimal", "minimum": 0, "maximum": 100, "nullable": true},
+    "attendance_rate": {"type": "decimal", "minimum": 0, "maximum": 1, "nullable": true},
+    "event_date": {"type": "date", "format": "YYYY-MM-DD", "nullable": false}
+  },
+  "primary_key": ["source_student_id", "school_code", "term_code", "subject_code", "event_date"],
+  "pii_handling": "source_student_id is restricted to the ingestion boundary; replace with a scoped pseudonymous key before curated storage"
+}

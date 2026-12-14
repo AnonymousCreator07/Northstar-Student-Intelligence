@@ -1,0 +1,35 @@
+name: Deploy dashboard demo to AWS
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: northstar-demo-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Publish static demo
+    runs-on: ubuntu-latest
+    environment: demo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - name: Sync dashboard to S3
+        run: >-
+          aws s3 sync app/dashboard/
+          "s3://${{ vars.DEMO_BUCKET }}"
+          --delete
+          --cache-control "public,max-age=300"
+      - name: Invalidate CloudFront cache
+        run: >-
+          aws cloudfront create-invalidation
+          --distribution-id "${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}"
+          --paths "/index.html"

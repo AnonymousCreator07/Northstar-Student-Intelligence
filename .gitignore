@@ -1,0 +1,34 @@
+# Terraform state, plans, and provider cache
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# AWS credentials and local environment
+.aws/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+
+# Python and editor files
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local data outputs
+athena-results/
+*.parquet
+*.xlsx
